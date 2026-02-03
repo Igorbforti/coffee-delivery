@@ -28,8 +28,14 @@ export const ProductContainer = styled.div`
 
     form {
         display: flex;
+        flex-direction: column;
         align-items: center;
-        margin-top: 33px;
+
+        div {
+            display: flex;
+            align-items: center;
+            margin-top: 33px;
+        }
 
         input {
             display: flex;
