@@ -1,43 +1,54 @@
 import { CheckoutProductContainer, CheckoutRightWrapper, CheckoutTotalContainer, FinishOrder, Label, Price, ProductActionWrapper, ProductInfoWrapper, Row, Total, Value } from "./style";
-
-import productImage from '../../../assets/product-image-1.svg'
 import { Trash } from "phosphor-react";
+import { useContext } from "react";
+import { ProductContext } from "../../../contexts/ProductContext";
 
 export function Confirmation() {
+    const {
+        cartItems
+    } = useContext(ProductContext)
+
+    function totalItemPrice() {
+        const total = cartItems.reduce((acc, item) => {
+            const price = parseFloat(item.productPrice.replace(',', '.'))
+            return acc + price
+        }, 0)
+
+        return total.toFixed(2).replace('.', ',')
+    }
+
+    function totalPrice() {
+        const itemTotal = totalItemPrice()
+        const deliveryFee = 3.50
+        const total = parseFloat(itemTotal.replace(',', '.')) + deliveryFee
+        return total.toFixed(2).replace('.', ',')
+    }
+
+    console.log(cartItems)
+
     return (
         <CheckoutRightWrapper>
-            <CheckoutProductContainer>
-                <img src={productImage} alt="" />
-                <div>
-                    <ProductInfoWrapper>
-                        <span>Expresso Tradicional</span>
-                        <Price>R$9,90</Price>
-                    </ProductInfoWrapper>
-                    <ProductActionWrapper>
-                        <input type="number" placeholder="0" min={1} max={10} />
-                        <a href="#"><Trash size={16} color="#8047f8" />Remover</a>
-                    </ProductActionWrapper>
-                </div>
-            </CheckoutProductContainer>
-
-            <CheckoutProductContainer>
-                <img src={productImage} alt="" />
-                <div>
-                    <ProductInfoWrapper>
-                        <span>Expresso Tradicional</span>
-                        <Price>R$9,90</Price>
-                    </ProductInfoWrapper>
-                    <ProductActionWrapper>
-                        <input type="number" placeholder="0" min={1} max={10} />
-                        <a href="#"><Trash size={16} color="#8047f8" />Remover</a>
-                    </ProductActionWrapper>
-                </div>
-            </CheckoutProductContainer>
-
+            {cartItems.map((item) => {
+                return (
+                    <CheckoutProductContainer>
+                        <img src={item.productImage} alt="" />
+                        <div>
+                            <ProductInfoWrapper>
+                                <span>{item.producttitle}</span>
+                                <Price>R${item.productPrice}</Price>
+                            </ProductInfoWrapper>
+                            <ProductActionWrapper>
+                                <input type="number" placeholder="1" min={1} max={10} />
+                                <a href="#"><Trash size={16} color="#8047f8" />Remover</a>
+                            </ProductActionWrapper>
+                        </div>
+                    </CheckoutProductContainer>
+                )
+            })}
             <CheckoutTotalContainer>
                 <Row>
                     <Label>Total de itens</Label>
-                    <Value>R$ 29,70</Value>
+                    <Value>R$ {totalItemPrice()}</Value>
                 </Row>
                 <Row>
                     <Label>Entrega</Label>
@@ -45,7 +56,7 @@ export function Confirmation() {
                 </Row>
                 <Row>
                     <Total>Total</Total>
-                    <Total>R$ 33,20</Total>
+                    <Total>R$ {totalPrice()}</Total>
                 </Row>
             </CheckoutTotalContainer>
 

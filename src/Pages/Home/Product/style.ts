@@ -2,7 +2,6 @@ import styled from "styled-components";
 
 export const ProductContainer = styled.div`
     width: 16rem;
-    height: 19.375rem;
     background-color: ${props => props.theme['base-card']};
     border-radius: 6px 36px 6px 36px;
     padding: 0 24px 20px;
@@ -26,16 +25,10 @@ export const ProductContainer = styled.div`
         margin-bottom: 8px;
     }
 
-    form {
+    article {
         display: flex;
         flex-direction: column;
         align-items: center;
-
-        div {
-            display: flex;
-            align-items: center;
-            margin-top: 33px;
-        }
 
         input {
             display: flex;
@@ -67,15 +60,28 @@ export const ProductContainer = styled.div`
     }
 `
 
+export const BottomProductSection = styled.div`
+    display: flex;
+    align-items: center;
+    margin-top: 33px;
+`
+
+export const TagWrapper = styled.div`
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 16px;
+`
+
 export const ProductTag = styled.span`
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 4px;
-    width: 81px;
+    width: fit-content;
     height: 21px;
+    padding: 0 8px;
     font-size: 10px;
-    margin-bottom: 16px;
 
     background-color: ${props => props.theme['yellow-light']};
     color: ${props => props.theme['yellow-dark']};

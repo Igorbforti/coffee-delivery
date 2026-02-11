@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { NavLink } from 'react-router-dom'
 
 export const HeaderContainer = styled.div`
     display: flex;
@@ -44,4 +45,25 @@ export const HeaderAddressContainer = styled.span`
     border-radius: 6px;
     color: ${props => props.theme['purple-dark']};
 
+`
+
+export const StyledNavLink = styled(NavLink)`
+    position: relative;
+
+    span {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 1.25rem;
+        height: 1.25rem;
+
+        border-radius: 50%;
+        background-color: ${props => props.theme['yellow-dark']};
+        color: ${props => props.theme['white']};
+        font-size: 0.75rem;
+        font-weight: bold;
+    }
 `
